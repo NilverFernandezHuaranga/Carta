@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Jenifer - Mi Amor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Raleway:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Raleway', sans-serif;
+            background: linear-gradient(135deg, #f9f7fe 0%, #f3e9f5 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #333;
+        }
+
+        .background-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            opacity: 0.3;
+            color: #e91e63;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.3;
+            }
+            50% {
+                transform: translateY(-20px) rotate(10deg);
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.3;
+            }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .envelope {
+            width: 100%;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            position: relative;
+            transition: transform 0.5s ease;
+        }
+
+        .envelope:hover {
+            transform: translateY(-5px);
+        }
+
+        .flap {
+            width: 100%;
+            height: 40px;
+            background: linear-gradient(135deg, #e84393 0%, #fd79a8 100%);
+            position: relative;
+            transition: all 0.5s ease;
+            transform-origin: top;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .flap::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .letter {
+            padding: 40px;
+            line-height: 1.7;
+            background: #fff;
+            opacity: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.5s ease;
+            font-size: 17px;
+        }
+
+        .letter h1 {
+            color: #e84393;
+            margin-bottom: 25px;
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            font-size: 28px;
+        }
+
+        .letter p {
+            margin-bottom: 20px;
+            text-align: justify;
+            color: #444;
+        }
+
+        .envelope.open .flap {
+            transform: rotateX(180deg);
+            opacity: 0.7;
+        }
+
+        .envelope.open .letter {
+            opacity: 1;
+            max-height: 1000px;
+            padding: 40px;
+        }
+
+        .botao-romantico {
+            background: linear-gradient(135deg, #e84393 0%, #fd79a8 100%);
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(232, 67, 147, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+        }
+
+        .botao-romantico:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(232, 67, 147, 0.4);
+        }
+
+        .botao-romantico:active {
+            transform: translateY(0);
+        }
+
+        .signature {
+            margin-top: 15px;
+            text-align: right;
+            font-style: italic;
+            color: #e84393;
+            font-weight: 500;
+        }
+
+        /* Responsividad */
+        @media (max-width: 650px) {
+            .letter {
+                padding: 25px;
+            }
+            
+            .letter h1 {
+                font-size: 24px;
+            }
+            
+            .botao-romantico {
+                padding: 14px 30px;
+                font-size: 16px;
+            }
+            
+            body {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="background-hearts" id="backgroundHearts"></div>
+    <div class="container">
+        <div class="envelope" id="envelope">
+            <div class="flap"></div>
+            <div class="letter">
+                <h1>Para mi querida WAWITA</h1>
+                <p>
+                    Desde el primer día en que te conocí, siento una mezcla de tranquilidad y emoción solo con pensar en ti o cuando nuestras miradas se encuentran. Para mí, tu sonrisa es como la octava y más importante maravilla del mundo.
+                </p>
+                <p>
+                    Mirar tus ojos es como contemplar, con mis propios ojos, la inmensidad de una galaxia en todo su esplendor. Pero incluso la galaxia siendo hermosa, es solo un pálido reflejo de la belleza de tus ojos.
+                </p>
+                <p>
+                    Tu cabello parece haber sido diseñado hebra por hebra a mano, tan perfecto es. En realidad, todo en ti es tan increíble que me faltan palabras para describirlo.
+                </p>
+                <p>
+                    Tal vez esté siendo apresurado, pero siento que si no es ahora, quizás nunca más tenga el coraje de decirte esto. Cuando estoy a tu lado, siento que puedo ser yo mismo sin miedo, y eso me hace bien. Amo esa sensación.
+                </p>
+                <p>
+                    Estar contigo, aunque hayan sido pocas veces, es como estar al lado de la mejor persona del mundo. Solo por haber vivido esos momentos contigo, ya me siento maravillado.
+                </p>
+                <p>
+                    Tal vez tu corazón ya tenga dueño, y no puedo cambiar eso. Pero lo que sí puedo—y necesito—decirte es que me gustas. Desde lo más profundo de mi corazón. Eres increíble. Nunca lo olvides.
+                </p>
+                <p>
+                    Gracias por leer hasta aquí.<br/>
+                </p>
+                <p class="signature">Con todo mi cariño,<br>Para ti</p>
+            </div>
+        </div>
+        <button onclick="abrirEnvelope()" class="botao-romantico">💖 Abrir / Cerrar Carta</button>
+    </div>
+
+    <script>
+        function abrirEnvelope() {
+            const envelope = document.getElementById('envelope');
+            envelope.classList.toggle('open');
+            
+            const button = document.querySelector('.botao-romantico');
+            if (envelope.classList.contains('open')) {
+                button.innerHTML = '💝 Cerrar Carta';
+            } else {
+                button.innerHTML = '💖 Abrir Carta';
+            }
+        }
+
+        function crearCorazones() {
+            const container = document.getElementById('backgroundHearts');
+            const windowWidth = window.innerWidth;
+            const windowHeight = window.innerHeight;
+            
+            for (let i = 0; i < 25; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = '❤';
+                
+                const left = Math.random() * windowWidth;
+                const top = Math.random() * windowHeight;
+                const size = Math.random() * 15 + 10;
+                const delay = Math.random() * 5;
+                
+                heart.style.left = `${left}px`;
+                heart.style.top = `${top}px`;
+                heart.style.fontSize = `${size}px`;
+                heart.style.animationDelay = `${delay}s`;
+                
+                container.appendChild(heart);
+            }
+        }
+
+        window.onload = function() {
+            crearCorazones();
+            
+            // Abrir automáticamente después de 1.5 segundos
+            setTimeout(() => {
+                document.getElementById('envelope').classList.add('open');
+                document.querySelector('.botao-romantico').innerHTML = '💝 Cerrar Carta';
+            }, 1500);
+        };
+    </script>
+</body>
+</html>
